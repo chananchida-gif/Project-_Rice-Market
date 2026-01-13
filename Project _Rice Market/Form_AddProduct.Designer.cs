@@ -29,6 +29,16 @@
         private void InitializeComponent()
         {
             this.panelBase = new System.Windows.Forms.Panel();
+            this.txtInitialStock = new Project__Rice_Market.RoundedTextBox();
+            this.txtStock = new Project__Rice_Market.RoundedTextBox();
+            this.txtTotalCost = new Project__Rice_Market.RoundedTextBox();
+            this.txtCostPerKg = new Project__Rice_Market.RoundedTextBox();
+            this.txtQuantity = new Project__Rice_Market.RoundedTextBox();
+            this.txtPrice = new Project__Rice_Market.RoundedTextBox();
+            this.txtBrand = new Project__Rice_Market.RoundedTextBox();
+            this.txtName = new Project__Rice_Market.RoundedTextBox();
+            this.txtProductID = new Project__Rice_Market.RoundedTextBox();
+            this.txtDetail = new Project__Rice_Market.RoundedTextBox();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.labeltype = new System.Windows.Forms.Label();
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
@@ -53,16 +63,6 @@
             this.lblProductID = new System.Windows.Forms.Label();
             this.btnBrowseImage = new System.Windows.Forms.Button();
             this.pbImage = new System.Windows.Forms.PictureBox();
-            this.txtDetail = new Project__Rice_Market.RoundedTextBox();
-            this.txtProductID = new Project__Rice_Market.RoundedTextBox();
-            this.txtName = new Project__Rice_Market.RoundedTextBox();
-            this.txtBrand = new Project__Rice_Market.RoundedTextBox();
-            this.txtPrice = new Project__Rice_Market.RoundedTextBox();
-            this.txtQuantity = new Project__Rice_Market.RoundedTextBox();
-            this.txtCostPerKg = new Project__Rice_Market.RoundedTextBox();
-            this.txtTotalCost = new Project__Rice_Market.RoundedTextBox();
-            this.txtStock = new Project__Rice_Market.RoundedTextBox();
-            this.txtInitialStock = new Project__Rice_Market.RoundedTextBox();
             this.panelBase.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbImage)).BeginInit();
             this.SuspendLayout();
@@ -110,6 +110,137 @@
             this.panelBase.Name = "panelBase";
             this.panelBase.Size = new System.Drawing.Size(1698, 1053);
             this.panelBase.TabIndex = 0;
+            // 
+            // txtInitialStock
+            // 
+            this.txtInitialStock.BorderColor = System.Drawing.Color.LightGray;
+            this.txtInitialStock.BorderRadius = 10;
+            this.txtInitialStock.BorderSize = 1;
+            this.txtInitialStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtInitialStock.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtInitialStock.Location = new System.Drawing.Point(1365, 274);
+            this.txtInitialStock.Multiline = true;
+            this.txtInitialStock.Name = "txtInitialStock";
+            this.txtInitialStock.Size = new System.Drawing.Size(296, 49);
+            this.txtInitialStock.TabIndex = 50;
+            // 
+            // txtStock
+            // 
+            this.txtStock.BorderColor = System.Drawing.Color.LightGray;
+            this.txtStock.BorderRadius = 10;
+            this.txtStock.BorderSize = 1;
+            this.txtStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtStock.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtStock.Location = new System.Drawing.Point(1365, 199);
+            this.txtStock.Multiline = true;
+            this.txtStock.Name = "txtStock";
+            this.txtStock.Size = new System.Drawing.Size(296, 49);
+            this.txtStock.TabIndex = 49;
+            // 
+            // txtTotalCost
+            // 
+            this.txtTotalCost.BorderColor = System.Drawing.Color.LightGray;
+            this.txtTotalCost.BorderRadius = 10;
+            this.txtTotalCost.BorderSize = 1;
+            this.txtTotalCost.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtTotalCost.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTotalCost.Location = new System.Drawing.Point(1365, 124);
+            this.txtTotalCost.Multiline = true;
+            this.txtTotalCost.Name = "txtTotalCost";
+            this.txtTotalCost.Size = new System.Drawing.Size(296, 49);
+            this.txtTotalCost.TabIndex = 48;
+            // 
+            // txtCostPerKg
+            // 
+            this.txtCostPerKg.BorderColor = System.Drawing.Color.LightGray;
+            this.txtCostPerKg.BorderRadius = 10;
+            this.txtCostPerKg.BorderSize = 1;
+            this.txtCostPerKg.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtCostPerKg.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCostPerKg.Location = new System.Drawing.Point(1365, 49);
+            this.txtCostPerKg.Multiline = true;
+            this.txtCostPerKg.Name = "txtCostPerKg";
+            this.txtCostPerKg.Size = new System.Drawing.Size(296, 49);
+            this.txtCostPerKg.TabIndex = 47;
+            // 
+            // txtQuantity
+            // 
+            this.txtQuantity.BorderColor = System.Drawing.Color.LightGray;
+            this.txtQuantity.BorderRadius = 10;
+            this.txtQuantity.BorderSize = 1;
+            this.txtQuantity.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtQuantity.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtQuantity.Location = new System.Drawing.Point(807, 644);
+            this.txtQuantity.Multiline = true;
+            this.txtQuantity.Name = "txtQuantity";
+            this.txtQuantity.Size = new System.Drawing.Size(296, 49);
+            this.txtQuantity.TabIndex = 46;
+            // 
+            // txtPrice
+            // 
+            this.txtPrice.BorderColor = System.Drawing.Color.LightGray;
+            this.txtPrice.BorderRadius = 10;
+            this.txtPrice.BorderSize = 1;
+            this.txtPrice.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtPrice.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPrice.Location = new System.Drawing.Point(807, 577);
+            this.txtPrice.Multiline = true;
+            this.txtPrice.Name = "txtPrice";
+            this.txtPrice.Size = new System.Drawing.Size(296, 49);
+            this.txtPrice.TabIndex = 45;
+            // 
+            // txtBrand
+            // 
+            this.txtBrand.BorderColor = System.Drawing.Color.LightGray;
+            this.txtBrand.BorderRadius = 10;
+            this.txtBrand.BorderSize = 1;
+            this.txtBrand.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtBrand.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtBrand.Location = new System.Drawing.Point(785, 292);
+            this.txtBrand.Multiline = true;
+            this.txtBrand.Name = "txtBrand";
+            this.txtBrand.Size = new System.Drawing.Size(296, 49);
+            this.txtBrand.TabIndex = 44;
+            // 
+            // txtName
+            // 
+            this.txtName.BorderColor = System.Drawing.Color.LightGray;
+            this.txtName.BorderRadius = 10;
+            this.txtName.BorderSize = 1;
+            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtName.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtName.Location = new System.Drawing.Point(785, 115);
+            this.txtName.Multiline = true;
+            this.txtName.Name = "txtName";
+            this.txtName.Size = new System.Drawing.Size(296, 49);
+            this.txtName.TabIndex = 43;
+            // 
+            // txtProductID
+            // 
+            this.txtProductID.BorderColor = System.Drawing.Color.LightGray;
+            this.txtProductID.BorderRadius = 10;
+            this.txtProductID.BorderSize = 1;
+            this.txtProductID.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtProductID.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtProductID.Location = new System.Drawing.Point(785, 50);
+            this.txtProductID.Multiline = true;
+            this.txtProductID.Name = "txtProductID";
+            this.txtProductID.Size = new System.Drawing.Size(296, 49);
+            this.txtProductID.TabIndex = 42;
+            // 
+            // txtDetail
+            // 
+            this.txtDetail.BorderColor = System.Drawing.Color.LightGray;
+            this.txtDetail.BorderRadius = 10;
+            this.txtDetail.BorderSize = 1;
+            this.txtDetail.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtDetail.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDetail.Location = new System.Drawing.Point(680, 409);
+            this.txtDetail.Multiline = true;
+            this.txtDetail.Name = "txtDetail";
+            this.txtDetail.Size = new System.Drawing.Size(372, 147);
+            this.txtDetail.TabIndex = 41;
+            this.txtDetail.TextChanged += new System.EventHandler(this.txtDetail_TextChanged);
             // 
             // comboBox1
             // 
@@ -377,136 +508,6 @@
             this.pbImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbImage.TabIndex = 0;
             this.pbImage.TabStop = false;
-            // 
-            // txtDetail
-            // 
-            this.txtDetail.BorderColor = System.Drawing.Color.LightGray;
-            this.txtDetail.BorderRadius = 10;
-            this.txtDetail.BorderSize = 1;
-            this.txtDetail.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtDetail.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDetail.Location = new System.Drawing.Point(680, 409);
-            this.txtDetail.Multiline = true;
-            this.txtDetail.Name = "txtDetail";
-            this.txtDetail.Size = new System.Drawing.Size(372, 147);
-            this.txtDetail.TabIndex = 41;
-            // 
-            // txtProductID
-            // 
-            this.txtProductID.BorderColor = System.Drawing.Color.LightGray;
-            this.txtProductID.BorderRadius = 10;
-            this.txtProductID.BorderSize = 1;
-            this.txtProductID.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtProductID.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProductID.Location = new System.Drawing.Point(785, 50);
-            this.txtProductID.Multiline = true;
-            this.txtProductID.Name = "txtProductID";
-            this.txtProductID.Size = new System.Drawing.Size(296, 49);
-            this.txtProductID.TabIndex = 42;
-            // 
-            // txtName
-            // 
-            this.txtName.BorderColor = System.Drawing.Color.LightGray;
-            this.txtName.BorderRadius = 10;
-            this.txtName.BorderSize = 1;
-            this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtName.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtName.Location = new System.Drawing.Point(785, 115);
-            this.txtName.Multiline = true;
-            this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(296, 49);
-            this.txtName.TabIndex = 43;
-            // 
-            // txtBrand
-            // 
-            this.txtBrand.BorderColor = System.Drawing.Color.LightGray;
-            this.txtBrand.BorderRadius = 10;
-            this.txtBrand.BorderSize = 1;
-            this.txtBrand.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtBrand.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtBrand.Location = new System.Drawing.Point(785, 292);
-            this.txtBrand.Multiline = true;
-            this.txtBrand.Name = "txtBrand";
-            this.txtBrand.Size = new System.Drawing.Size(296, 49);
-            this.txtBrand.TabIndex = 44;
-            // 
-            // txtPrice
-            // 
-            this.txtPrice.BorderColor = System.Drawing.Color.LightGray;
-            this.txtPrice.BorderRadius = 10;
-            this.txtPrice.BorderSize = 1;
-            this.txtPrice.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtPrice.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPrice.Location = new System.Drawing.Point(807, 577);
-            this.txtPrice.Multiline = true;
-            this.txtPrice.Name = "txtPrice";
-            this.txtPrice.Size = new System.Drawing.Size(296, 49);
-            this.txtPrice.TabIndex = 45;
-            // 
-            // txtQuantity
-            // 
-            this.txtQuantity.BorderColor = System.Drawing.Color.LightGray;
-            this.txtQuantity.BorderRadius = 10;
-            this.txtQuantity.BorderSize = 1;
-            this.txtQuantity.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtQuantity.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtQuantity.Location = new System.Drawing.Point(807, 644);
-            this.txtQuantity.Multiline = true;
-            this.txtQuantity.Name = "txtQuantity";
-            this.txtQuantity.Size = new System.Drawing.Size(296, 49);
-            this.txtQuantity.TabIndex = 46;
-            // 
-            // txtCostPerKg
-            // 
-            this.txtCostPerKg.BorderColor = System.Drawing.Color.LightGray;
-            this.txtCostPerKg.BorderRadius = 10;
-            this.txtCostPerKg.BorderSize = 1;
-            this.txtCostPerKg.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtCostPerKg.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCostPerKg.Location = new System.Drawing.Point(1365, 49);
-            this.txtCostPerKg.Multiline = true;
-            this.txtCostPerKg.Name = "txtCostPerKg";
-            this.txtCostPerKg.Size = new System.Drawing.Size(296, 49);
-            this.txtCostPerKg.TabIndex = 47;
-            // 
-            // txtTotalCost
-            // 
-            this.txtTotalCost.BorderColor = System.Drawing.Color.LightGray;
-            this.txtTotalCost.BorderRadius = 10;
-            this.txtTotalCost.BorderSize = 1;
-            this.txtTotalCost.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtTotalCost.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTotalCost.Location = new System.Drawing.Point(1365, 124);
-            this.txtTotalCost.Multiline = true;
-            this.txtTotalCost.Name = "txtTotalCost";
-            this.txtTotalCost.Size = new System.Drawing.Size(296, 49);
-            this.txtTotalCost.TabIndex = 48;
-            // 
-            // txtStock
-            // 
-            this.txtStock.BorderColor = System.Drawing.Color.LightGray;
-            this.txtStock.BorderRadius = 10;
-            this.txtStock.BorderSize = 1;
-            this.txtStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtStock.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtStock.Location = new System.Drawing.Point(1365, 199);
-            this.txtStock.Multiline = true;
-            this.txtStock.Name = "txtStock";
-            this.txtStock.Size = new System.Drawing.Size(296, 49);
-            this.txtStock.TabIndex = 49;
-            // 
-            // txtInitialStock
-            // 
-            this.txtInitialStock.BorderColor = System.Drawing.Color.LightGray;
-            this.txtInitialStock.BorderRadius = 10;
-            this.txtInitialStock.BorderSize = 1;
-            this.txtInitialStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtInitialStock.Font = new System.Drawing.Font("Microsoft YaHei UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtInitialStock.Location = new System.Drawing.Point(1365, 274);
-            this.txtInitialStock.Multiline = true;
-            this.txtInitialStock.Name = "txtInitialStock";
-            this.txtInitialStock.Size = new System.Drawing.Size(296, 49);
-            this.txtInitialStock.TabIndex = 50;
             // 
             // Form_AddProduct
             // 

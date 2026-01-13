@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using MySql.Data.MySqlClient;
 using System.IO;
 using System.Windows.Forms;
-// using Mysqlx.Crud; // ไม่จำเป็นต้องใช้สำหรับ Form นี้
+//
 
 namespace Project__Rice_Market
 {
@@ -18,23 +18,23 @@ namespace Project__Rice_Market
         private ricedatabase db = new ricedatabase();
         private int _orderId;
 
-        // 1. Constructor ว่าง (ต้องมีเพื่อเรียกใช้ InitializeComponent() โดย Designer)
+        
         public Page_OrderDetail()
         {
             InitializeComponent();
         }
 
-        // 2. Constructor ที่รับ Order ID (ใช้จริงเมื่อ Page1_form เรียก)
-        public Page_OrderDetail(int orderId) : this() // เรียก Constructor ว่างก่อน
+        
+        public Page_OrderDetail(int orderId) : this() 
         {
-            // แก้ไข: ใช้ parameter ที่ถูกส่งเข้ามา (orderId) ในการกำหนดค่าให้กับ field (_orderId)
+            
             _orderId = orderId;
             this.Text = $"รายละเอียดคำสั่งซื้อ #{orderId}";
-            // ตั้งค่า DataGridView
+            
             SetupDataGridView();
         }
 
-        // กำหนด Properties พื้นฐานของ DataGridView ล่วงหน้า
+        
         private void SetupDataGridView()
         {
             // ป้องกันการแก้ไขข้อมูล
@@ -56,7 +56,7 @@ namespace Project__Rice_Market
             {
                 try
                 {
-                    // Query ดึงข้อมูลหลักของคำสั่งซื้อ
+                   
                     string sql = @"
                         SELECT 
                             o.order_date, 
@@ -68,7 +68,7 @@ namespace Project__Rice_Market
                         WHERE o.order_id = @orderId";
 
                     MySqlCommand cmd = new MySqlCommand(sql, db.GetConnection());
-                    cmd.Parameters.AddWithValue("@orderId", _orderId); // ใช้ _orderId
+                    cmd.Parameters.AddWithValue("@orderId", _orderId); 
 
                     MySqlDataReader reader = cmd.ExecuteReader();
 
@@ -79,7 +79,7 @@ namespace Project__Rice_Market
                         string status = reader.GetString("status");
                         string customerName = reader.GetString("fullname");
 
-                        // แสดงข้อมูลใน lblOrderInfo (ต้องมี Label นี้ใน Form)
+                        
                         lblOrderInfo.Text = $"รหัสคำสั่งซื้อ: {_orderId}\n" +
                                             $"ลูกค้า: {customerName}\n" +
                                             $"วันที่สั่ง: {orderDate:yyyy-MM-dd HH:mm}\n" +
@@ -117,16 +117,16 @@ namespace Project__Rice_Market
                         WHERE od.order_id = @orderId";
 
                     MySqlCommand cmd = new MySqlCommand(sql, db.GetConnection());
-                    cmd.Parameters.AddWithValue("@orderId", _orderId); // ใช้ _orderId
+                    cmd.Parameters.AddWithValue("@orderId", _orderId);
 
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
-                    // ผูกข้อมูลเข้ากับ DataGridView
+                 
                     dgvOrderDetails.DataSource = dt;
 
-                    // ปรับแต่ง DataGridView Header
+                    
                     dgvOrderDetails.Columns["product_name"].HeaderText = "สินค้า";
                     dgvOrderDetails.Columns["quantity"].HeaderText = "จำนวน";
                     dgvOrderDetails.Columns["price_per_unit"].HeaderText = "ราคาต่อหน่วย";
@@ -150,11 +150,16 @@ namespace Project__Rice_Market
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
-            // เมื่อปิด Form นี้ ให้เปิด Form Page1_form กลับมา
+            
             Page1_form mainForm = Application.OpenForms.OfType<Page1_form>().FirstOrDefault();
             mainForm?.Show();
         }
 
         private void pictureBox1_Click(object sender, EventArgs e) { }
+
+        private void lblOrderInfo_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

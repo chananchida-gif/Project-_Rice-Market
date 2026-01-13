@@ -276,6 +276,7 @@
             this.btnChangeImage.TabIndex = 37;
             this.btnChangeImage.Text = "แก้ไขรูปภาพ";
             this.btnChangeImage.UseVisualStyleBackColor = false;
+            this.btnChangeImage.Click += new System.EventHandler(this.btnChangeImage_Click);
             // 
             // cmbUnitMeasureEdit
             // 

@@ -17,11 +17,11 @@ namespace Project__Rice_Market
         {
             InitializeComponent();
 
-            // ตั้งค่าเริ่มต้น
+           
             dtpExpiryDate.Value = DateTime.Now.AddYears(1);
             txtProductID.Enabled = false;
 
-            // ⭐️ เชื่อม Event การเปลี่ยน "หมวดหมู่" (cmbCategory) เพื่อโหลด "ประเภท" (comboBox1)
+           
             this.cmbCategory.SelectedIndexChanged += new EventHandler(cmbCategory_SelectedIndexChanged);
         }
 
@@ -30,7 +30,7 @@ namespace Project__Rice_Market
             SetupMainCategories();
         }
 
-        // 1. ตั้งค่าหมวดหมู่หลัก 3 กลุ่ม ลงในช่อง cmbCategory
+        
         private void SetupMainCategories()
         {
             cmbCategory.Items.Clear();
@@ -39,10 +39,10 @@ namespace Project__Rice_Market
             cmbCategory.Items.Add("ผลิตภัณฑ์จากข้าว");
 
             if (cmbCategory.Items.Count > 0)
-                cmbCategory.SelectedIndex = 0; // เลือกอันแรกให้อัตโนมัติ
+                cmbCategory.SelectedIndex = 0; 
         }
 
-        // 2. เมื่อเลือก "หมวดหมู่" (cmbCategory) ให้โหลดข้อมูลลงช่อง "ประเภท" (comboBox1)
+       
         private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbCategory.SelectedItem == null) return;
@@ -53,11 +53,11 @@ namespace Project__Rice_Market
 
         private void LoadSubCategories(string mainGroupName)
         {
-            // ล้างข้อมูลเก่าในช่อง ประเภท
+            
             comboBox1.DataSource = null;
             comboBox1.Items.Clear();
 
-            // SQL: ดึงประเภทย่อยตามกลุ่มหลักที่เลือก
+            
             string sql = "SELECT category_id, category_name FROM product_categories WHERE main_group = @group ORDER BY category_name";
 
             if (db.OpenConnection())
@@ -74,8 +74,8 @@ namespace Project__Rice_Market
                     if (dt.Rows.Count > 0)
                     {
                         comboBox1.DataSource = dt;
-                        comboBox1.DisplayMember = "category_name"; // แสดงชื่อประเภท (ข้าวเจ้า, ข้าวเหนียว ฯลฯ)
-                        comboBox1.ValueMember = "category_id";     // เก็บ ID ไว้เบื้องหลัง
+                        comboBox1.DisplayMember = "category_name"; 
+                        comboBox1.ValueMember = "category_id";     
                     }
                 }
                 catch (Exception ex)
@@ -95,7 +95,7 @@ namespace Project__Rice_Market
             if (openFile.ShowDialog() == DialogResult.OK)
             {
                 imagePath = openFile.FileName;
-                imagePath = imagePath.Replace("\"", ""); // ล้างเครื่องหมาย "
+                imagePath = imagePath.Replace("\"", ""); 
 
                 using (var stream = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
                 {
@@ -108,7 +108,7 @@ namespace Project__Rice_Market
         // 4. ปุ่มบันทึกสินค้า
         private void btnSaveProduct_Click(object sender, EventArgs e)
         {
-            // ตรวจสอบความถูกต้องเบื้องต้น
+            
             if (string.IsNullOrWhiteSpace(txtName.Text) || comboBox1.SelectedValue == null || string.IsNullOrWhiteSpace(imagePath))
             {
                 MessageBox.Show("กรุณากรอกชื่อสินค้า, เลือกประเภทสินค้า, และเลือกรูปภาพ", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -123,7 +123,7 @@ namespace Project__Rice_Market
                 return;
             }
 
-            // ดึง category_id จากช่อง comboBox1 (ประเภท)
+            
             int categoryId = Convert.ToInt32(comboBox1.SelectedValue);
 
             string sql = @"INSERT INTO products (product_name, brand, description, price, total_cost, category_id, 
@@ -185,6 +185,11 @@ namespace Project__Rice_Market
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void txtDetail_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

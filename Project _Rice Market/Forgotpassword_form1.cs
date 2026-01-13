@@ -40,7 +40,7 @@ namespace Project__Rice_Market
             {
                 try
                 {
-                    // 1. ตรวจสอบว่าอีเมลมีอยู่ในระบบหรือไม่ (และดึง user_id ออกมา)
+                    
                     string checkEmailQuery = "SELECT user_id FROM customers WHERE email = @email";
 
                     MySqlCommand checkCmd = new MySqlCommand(checkEmailQuery, db.GetConnection());
@@ -55,8 +55,7 @@ namespace Project__Rice_Market
 
                         MessageBox.Show("ตรวจสอบสำเร็จ! กรุณาตั้งรหัสผ่านใหม่", "สำเร็จ");
 
-                        // 2. เปิดหน้า Forgotpassword_form2 พร้อมส่ง userId ไปด้วย
-                        // (ไม่ต้องสร้าง Token หรืออัปเดตลงฐานข้อมูลแล้ว)
+                       
                         Forgotpassword_form2 form2 = new Forgotpassword_form2(userId);
                         form2.Show();
 

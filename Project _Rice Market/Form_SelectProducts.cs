@@ -14,7 +14,7 @@ namespace Project__Rice_Market
 {
     public partial class Form_SelectProducts : Form
     {
-        // รายการ ID สินค้าที่เลือก
+        
         public List<int> SelectedProductIds { get; private set; } = new List<int>();
 
         private ricedatabase db = new ricedatabase();
@@ -39,29 +39,27 @@ namespace Project__Rice_Market
 
         private void InitializeProductForm()
         {
-            // ตั้งค่าความสูงแถวให้เห็นรูปชัดเจน
+            
             dgvProductList.RowTemplate.Height = 100;
             dgvSelectedProducts.RowTemplate.Height = 100;
 
-            // 1. โหลด 14 หมวดหมู่เข้าตัวกรอง
+            
             LoadCategoryItems();
 
-            // 2. ตั้งค่าตัวเลือก ประเภท/การเรียงลำดับ (cmbSortFilter)
+            
             cmbSortFilter.Items.Clear();
             cmbSortFilter.Items.AddRange(new string[] { "ล่าสุด", "ชื่อสินค้า (ก-ฮ)", "ราคาน้อยไปมาก", "ราคามากไปน้อย" });
             cmbSortFilter.SelectedIndex = 0;
 
-            // 3. โหลดสินค้าทั้งหมดขึ้นมาครั้งแรก
+           
             LoadProductList();
             UpdateSelectedProductsDisplay();
         }
 
-        // =================================================================================
-        // 1. ระบบจัดการหมวดหมู่ (14 รายการ)
-        // =================================================================================
+        
         private void LoadCategoryItems()
         {
-            // รายการหมวดหมู่ทั้ง 14 อย่างที่คุณระบุมา
+            
             string[] categories = {
                 "ข้าวเจ้า", "ข้าวเหนียว", "ข้าวไม่ขัดสี", "ยุโรป", "เอเชียตะวันออก",
                 "เอเชียใต้", "ตะวันออกเฉียงใต้", "เมล็ดข้าวเจ้า", "เมล็ดข้าวเหนียว",
@@ -74,34 +72,31 @@ namespace Project__Rice_Market
             cmbCategoryFilter.SelectedIndex = 0;
         }
 
-        // =================================================================================
-        // 2. ระบบค้นหา (หัวใจหลัก: ค้นหาด้วยตัวอะไรก็ได้)
-        // =================================================================================
+        
         private void LoadProductList(string searchKeyword = "")
         {
             string categoryFilter = cmbCategoryFilter.SelectedItem?.ToString() ?? "--- ทั้งหมด ---";
             string sortType = cmbSortFilter.SelectedItem?.ToString() ?? "ล่าสุด";
 
-            // เริ่มเขียน SQL Query (ใช้ LEFT JOIN กับตาราง categories ถ้ามี หรือใช้ชื่อตรงๆ)
-            // ค้นหาในชื่อสินค้า (product_name) หรือ หน่วย (unit_of_measure)
+            
             string sql = @"SELECT p.product_id, p.product_name, p.price, p.unit_of_measure, p.image_path 
                            FROM products p 
                            LEFT JOIN product_categories c ON p.category_id = c.category_id 
                            WHERE 1=1 ";
 
-            // กรองด้วยคำค้นหา (ค้นหาด้วยตัวอะไรก็ได้)
+            
             if (!string.IsNullOrWhiteSpace(searchKeyword))
             {
                 sql += " AND (p.product_name LIKE @search OR p.unit_of_measure LIKE @search) ";
             }
 
-            // กรองด้วยหมวดหมู่ (ถ้าเลือก)
+           
             if (categoryFilter != "--- ทั้งหมด ---")
             {
                 sql += " AND c.category_name = @catName ";
             }
 
-            // การเรียงลำดับ
+            
             switch (sortType)
             {
                 case "ชื่อสินค้า (ก-ฮ)": sql += " ORDER BY p.product_name ASC"; break;
@@ -135,7 +130,7 @@ namespace Project__Rice_Market
                         Image img = LoadImageFromPath(imgPath);
                         bool isChecked = SelectedProductIds.Contains(pid);
 
-                        // เพิ่มลงตาราง (รูป, รายละเอียด, Checkbox, ID)
+                        
                         dgvProductList.Rows.Add(img, detail, isChecked, pid);
                     }
                 }
@@ -143,12 +138,8 @@ namespace Project__Rice_Market
                 finally { db.CloseConnection(); }
             }
         }
-
-        // =================================================================================
-        // 3. EVENT HANDLERS (ปุ่มและการเลือก)
-        // =================================================================================
-
-        // ค้นหาทันทีเมื่อพิมพ์
+        
+        //
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             LoadProductList(txtSearch.Text);
@@ -169,7 +160,7 @@ namespace Project__Rice_Market
             if (cmbSortFilter.Focused) LoadProductList(txtSearch.Text);
         }
 
-        // การคลิกเลือกสินค้าในตารางซ้าย
+       
         private void dgvProductList_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && dgvProductList.Columns[e.ColumnIndex].Name == "ColSelect")
@@ -185,8 +176,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // อัปเดตตารางขวามือ (สินค้าที่เลือก)
-        // --- ส่วนการแสดงผลสินค้าที่เลือก (ตารางขวา) ---
+        
         private void UpdateSelectedProductsDisplay()
         {
             try
@@ -195,7 +185,7 @@ namespace Project__Rice_Market
                 if (SelectedProductIds.Count == 0) return;
 
                 string idList = string.Join(",", SelectedProductIds);
-                // ดึงข้อมูลสินค้าที่เลือกมาแสดง
+                
                 string sql = $"SELECT product_id, product_name, price, unit_of_measure, image_path FROM products WHERE product_id IN ({idList}) ORDER BY FIELD(product_id, {idList})";
 
                 if (db.OpenConnection())
@@ -203,9 +193,7 @@ namespace Project__Rice_Market
                     MySqlCommand cmd = new MySqlCommand(sql, db.GetConnection());
                     MySqlDataReader reader = cmd.ExecuteReader();
 
-                    // ดึงรูปไอคอนถังขยะจาก Resources (ตรวจสอบว่ามีชื่อนี้ในโปรเจกต์คุณไหม)
-                    // ถ้าไม่มี ให้ใช้รูปกากบาทแดง หรือโหลดไฟล์รูปแทน
-                    // ใช้ฟังก์ชัน ByteArrayToImage ที่มีอยู่แล้วมาช่วยแปลง
+                    
                     Image removeIcon = ByteArrayToImage(Properties.Resources.RemoveIcon);
 
                     while (reader.Read())
@@ -214,12 +202,12 @@ namespace Project__Rice_Market
                         string detail = $"{reader["product_name"]}\nราคา: {Convert.ToDecimal(reader["price"]):N2} / {reader["unit_of_measure"]}";
                         Image img = LoadImageFromPath(reader["image_path"].ToString());
 
-                        // ⭐️ แถวที่เพิ่มต้องตรงกับลำดับ: [0]รูปสินค้า, [1]รายละเอียด, [2]ไอคอนลบ, [3]ID
+                       
                         dgvSelectedProducts.Rows.Add(img, detail, removeIcon, pid);
                     }
                     reader.Close();
 
-                    // บังคับให้ช่องรูปแสดงแบบ Zoom เพื่อให้รูปไม่ยืด
+                    
                     ((DataGridViewImageColumn)dgvSelectedProducts.Columns[0]).ImageLayout = DataGridViewImageCellLayout.Zoom;
                     ((DataGridViewImageColumn)dgvSelectedProducts.Columns[2]).ImageLayout = DataGridViewImageCellLayout.Zoom;
                 }
@@ -228,22 +216,22 @@ namespace Project__Rice_Market
             finally { db.CloseConnection(); }
         }
 
-        // --- ปุ่มลบสินค้าในตารางขวา ---
+        
         private void dgvSelectedProducts_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            // ตรวจสอบว่าคลิกที่คอลัมน์ที่ 2 (คอลัมน์ลบ) หรือเช็คจากชื่อ ColRemoveIcon
+            
             if (e.RowIndex >= 0 && (dgvSelectedProducts.Columns[e.ColumnIndex].Name == "ColRemoveIcon" || e.ColumnIndex == 2))
             {
-                // ดึง ID จากคอลัมน์ซ่อน (Index 3)
+                
                 int pid = Convert.ToInt32(dgvSelectedProducts.Rows[e.RowIndex].Cells[3].Value);
 
-                // ลบออกจากรายการที่เลือก
+                
                 SelectedProductIds.Remove(pid);
 
-                // รีเฟรชตารางขวา
+                
                 UpdateSelectedProductsDisplay();
 
-                // ⭐️ สำคัญ: ต้องไปปลดติ๊กถูกในตารางซ้ายด้วย ⭐️
+                
                 foreach (DataGridViewRow row in dgvProductList.Rows)
                 {
                     if (Convert.ToInt32(row.Cells["ColProductId"].Value) == pid)
@@ -255,14 +243,14 @@ namespace Project__Rice_Market
             }
         }
 
-        // --- ปุ่มยกเลิกด้านล่าง ---
+        
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            // กลับไปหน้า Set Promotion โดยไม่เซฟค่าใหม่ (หรือใช้ข้อมูล Draft เดิม)
+            
             if (this.mainDashboard != null)
             {
                 Form_SetPromotion promoForm = new Form_SetPromotion(this.mainDashboard);
-                // ส่งค่าเดิมกลับไป (ไม่ต้องเปลี่ยนอะไร)
+                
                 promoForm.RestoreDraftData(this.draftData, null);
                 this.mainDashboard.LoadChildForm(promoForm);
             }
@@ -271,7 +259,7 @@ namespace Project__Rice_Market
                 this.Close();
             }
         }
-        // ปุ่มบันทึกและกลับไปหน้าสร้างโปรโมชั่น
+       
         private void btnSaveSelected_Click(object sender, EventArgs e)
         {
             if (this.mainDashboard != null)
@@ -283,9 +271,7 @@ namespace Project__Rice_Market
             else { this.Close(); }
         }
 
-        // =================================================================================
-        // 4. HELPERS (จัดการรูปภาพ)
-        // =================================================================================
+        
         private Image LoadImageFromPath(string path)
         {
             if (!string.IsNullOrEmpty(path) && File.Exists(path))

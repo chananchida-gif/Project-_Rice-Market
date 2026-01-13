@@ -17,7 +17,7 @@ namespace Project__Rice_Market
         {
             InitializeComponent();
             _orderId = orderId;
-            // ผูก Event ใน Constructor เลย
+            
             this.Load += Form_ReviewProduct_Load;
             if (cmbProducts != null)
                 cmbProducts.SelectedIndexChanged += cmbProducts_SelectedIndexChanged;
@@ -57,7 +57,7 @@ namespace Project__Rice_Market
                     }
                     else
                     {
-                        // ⭐️ แก้ไข: แจ้งเตือนแต่ไม่ต้องสั่ง Close() ทันที เพื่อไม่ให้หน้าหลักค้าง
+                        
                         MessageBox.Show("ไม่พบรายการสินค้าที่สามารถรีวิวได้ในออเดอร์นี้", "แจ้งเตือน");
                     }
                 }
@@ -84,7 +84,7 @@ namespace Project__Rice_Market
             try
             {
                 string cleanFileName = fileName.Replace("\"", "").Trim();
-                // ปรับให้หาได้ทั้งใน ProductImages และโฟลเดอร์หลัก
+                
                 string fullPath = Path.Combine(Application.StartupPath, "ProductImages", cleanFileName);
 
                 if (!File.Exists(fullPath))
@@ -114,7 +114,7 @@ namespace Project__Rice_Market
                 MySqlTransaction tr = db.GetConnection().BeginTransaction();
                 try
                 {
-                    // 1. บันทึกข้อมูลรีวิวลงฐานข้อมูล
+                 
                     string sqlReview = "INSERT INTO reviews (order_id, product_id, user_id, rating, comment, review_date) " +
                                        "VALUES (@oid, @pid, @uid, @rate, @msg, NOW())";
                     MySqlCommand cmd1 = new MySqlCommand(sqlReview, db.GetConnection(), tr);
@@ -125,7 +125,7 @@ namespace Project__Rice_Market
                     cmd1.Parameters.AddWithValue("@msg", txtComment.Text.Trim());
                     cmd1.ExecuteNonQuery();
 
-                    // 2. อัปเดตสถานะออเดอร์เป็น 'รีวิวแล้ว'
+                    
                     string sqlUpdate = "UPDATE orders SET status = 'รีวิวแล้ว' WHERE order_id = @oid";
                     MySqlCommand cmd2 = new MySqlCommand(sqlUpdate, db.GetConnection(), tr);
                     cmd2.Parameters.AddWithValue("@oid", _orderId);
@@ -134,7 +134,7 @@ namespace Project__Rice_Market
                     tr.Commit();
                     MessageBox.Show("รีวิวเรียบร้อย ขอบคุณครับ!");
 
-                    // ⭐️ ส่งสัญญาณกลับไปหน้า Profile ว่าสำเร็จ
+                    
                     this.DialogResult = DialogResult.OK;
                     this.Close();
                 }
@@ -145,7 +145,7 @@ namespace Project__Rice_Market
                 }
                 finally
                 {
-                    // แก้ไข Error CS1061: ใช้ชื่อ Method ที่ถูกต้องใน ricedatabase
+                    
                     db.CloseConnection();
                 }
             }

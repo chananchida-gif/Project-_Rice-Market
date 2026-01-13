@@ -13,14 +13,14 @@ namespace Project__Rice_Market
     public partial class login_form2 : Form
     {
         private ricedatabase db = new ricedatabase();
-        private string tempSelectedPath = ""; // เก็บที่อยู่รูปที่เลือกจากเครื่อง
+        private string tempSelectedPath = ""; 
 
         public login_form2()
         {
             InitializeComponent();
         }
 
-        // ================== [1. ปุ่มเลือกรูปภาพโปรไฟล์] ==================
+       
         private void btnUploadImage_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
@@ -31,7 +31,7 @@ namespace Project__Rice_Market
                     try
                     {
                         tempSelectedPath = openFileDialog.FileName;
-                        // โหลดรูปมาโชว์ (แบบไม่ล็อคไฟล์)
+                        
                         using (var stream = new FileStream(tempSelectedPath, FileMode.Open, FileAccess.Read))
                         {
                             UpPhoto.Image = Image.FromStream(stream);
@@ -43,18 +43,18 @@ namespace Project__Rice_Market
             }
         }
 
-        // ================== [2. ปุ่ม Sign Up (บันทึกการสมัคร)] ==================
+        
         private void but2_Click(object sender, EventArgs e)
         {
-            // ดึงข้อมูลจากช่องกรอก (แมพตามรูปภาพของคุณ)
-            string username = textBox3.Text.Trim();    // ช่อง Username
-            string firstName = textBox6.Text.Trim();   // ช่อง First Name
-            string phone = textBox2.Text.Trim();       // ช่อง Phone Number
-            string password = textBox4.Text.Trim();    // ช่อง Password
-            string confirmPass = textBox5.Text.Trim(); // ช่อง Confirm Password
-            string email = textBox1.Text.Trim();      // ช่อง Email (ล่างซ้าย)
+         //   
+            string username = textBox3.Text.Trim();   
+            string firstName = textBox6.Text.Trim();   
+            string phone = textBox2.Text.Trim();       
+            string password = textBox4.Text.Trim();    
+            string confirmPass = textBox5.Text.Trim(); 
+            string email = textBox1.Text.Trim();      
 
-            // 1. ตรวจสอบความถูกต้องเบื้องต้น
+            
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show("กรุณากรอก Username และ Password ให้ครบถ้วน");
@@ -67,10 +67,10 @@ namespace Project__Rice_Market
                 return;
             }
 
-            // 2. เริ่มการเชื่อมต่อฐานข้อมูล
+            
             if (db.OpenConnection())
             {
-                // ตรวจสอบว่า Username นี้ถูกใช้ไปหรือยัง
+                
                 string checkUserSql = "SELECT COUNT(*) FROM users WHERE username = @u";
                 MySqlCommand cmdCheck = new MySqlCommand(checkUserSql, db.GetConnection());
                 cmdCheck.Parameters.AddWithValue("@u", username);
@@ -81,12 +81,12 @@ namespace Project__Rice_Market
                     return;
                 }
 
-                // เริ่ม Transaction (เพื่อให้บันทึก 2 ตารางพร้อมกันแบบปลอดภัย)
+                
                 MySqlTransaction tr = db.GetConnection().BeginTransaction();
 
                 try
                 {
-                    // จัดการไฟล์รูปภาพ
+                    
                     string fileNameInDb = "";
                     if (!string.IsNullOrEmpty(tempSelectedPath))
                     {
@@ -97,20 +97,18 @@ namespace Project__Rice_Market
                         File.Copy(tempSelectedPath, Path.Combine(folderPath, fileNameInDb), true);
                     }
 
-                    // --- [ขั้นตอนที่ 1: บันทึกลงตาราง users (ตารางแม่)] ---
-                    // หมายเหตุ: @p ใช้ค่า password ตรงๆ ไม่ผ่านการ Hash เพื่อไม่ให้รหัสยาว
+                    
                     string sqlUser = "INSERT INTO users (username, password, fullname, role) VALUES (@u, @p, @f, 'customer')";
                     MySqlCommand cmdUser = new MySqlCommand(sqlUser, db.GetConnection(), tr);
                     cmdUser.Parameters.AddWithValue("@u", username);
-                    cmdUser.Parameters.AddWithValue("@p", password); // เก็บเป็นตัวอักษรปกติ
+                    cmdUser.Parameters.AddWithValue("@p", password); 
                     cmdUser.Parameters.AddWithValue("@f", firstName);
                     cmdUser.ExecuteNonQuery();
 
-                    // --- [ขั้นตอนที่ 2: ดึง ID ที่ฐานข้อมูลรันให้อัตโนมัติ] ---
+                    
                     long newUserId = cmdUser.LastInsertedId;
 
-                    // --- [ขั้นตอนที่ 3: บันทึกลงตาราง customers (ตารางลูก)] ---
-                    // ใช้ @id จากค่าที่ได้ในขั้นตอนที่ 2 เพื่อแก้ปัญหา Foreign Key
+                    
                     string sqlCust = @"INSERT INTO customers (user_id, first_name, email, phone_number, profile_image, created_at) 
                                      VALUES (@id, @fn, @em, @ph, @img, NOW())";
                     MySqlCommand cmdCust = new MySqlCommand(sqlCust, db.GetConnection(), tr);
@@ -121,7 +119,7 @@ namespace Project__Rice_Market
                     cmdCust.Parameters.AddWithValue("@img", fileNameInDb);
                     cmdCust.ExecuteNonQuery();
 
-                    // ยืนยันการบันทึกทั้งสองตาราง
+                    
                     tr.Commit();
 
                     MessageBox.Show("สมัครสมาชิกสำเร็จ!");
@@ -130,7 +128,7 @@ namespace Project__Rice_Market
                 }
                 catch (Exception ex)
                 {
-                    // หากเกิดข้อผิดพลาดให้ยกเลิกสิ่งที่ทำมาทั้งหมดใน Transaction
+                    
                     tr.Rollback();
                     MessageBox.Show("เกิดข้อผิดพลาดในการสมัคร: " + ex.Message);
                 }
@@ -141,17 +139,16 @@ namespace Project__Rice_Market
             }
         }
 
-        // ปุ่มปิดฟอร์ม
+        
         private void pictureBox3_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        // จัดการเมื่อปิดฟอร์ม (ป้องกัน DisconnectedContext Error ในบางกรณี)
+        
         private void login_form2_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // หากต้องการให้ปิดโปรแกรมทั้งหมดเมื่อปิดฟอร์มนี้ (ในกรณีที่เป็นหน้าหลัก)
-            // Application.Exit(); 
+            
         }
     }
 }

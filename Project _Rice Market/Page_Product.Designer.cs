@@ -96,7 +96,7 @@
             this.PlantFilter.Name = "PlantFilter";
             this.PlantFilter.Size = new System.Drawing.Size(122, 28);
             this.PlantFilter.TabIndex = 0;
-            
+            this.PlantFilter.SelectedIndexChanged += new System.EventHandler(this.PlantFilter_SelectedIndexChanged);
             // 
             // Page_Product
             // 

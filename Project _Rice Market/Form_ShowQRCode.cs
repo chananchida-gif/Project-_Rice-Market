@@ -19,11 +19,11 @@ namespace Project__Rice_Market
             this._orderId = orderId;
             this._amount = finalAmount;
 
-            // ตั้งค่าหน้าจอ
+           
             this.FormBorderStyle = FormBorderStyle.None;
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            // แสดงยอดเงินทันทีที่สร้างฟอร์ม (ป้องกันยอดเป็น 0)
+            
             if (lblAmountDue != null)
             {
                 lblAmountDue.Text = $"ยอดที่ต้องโอน: {_amount:N2} บาท";
@@ -36,10 +36,10 @@ namespace Project__Rice_Market
             LoadQRCodeImage();
         }
 
-        // --- แก้ไขไอคอนรูปบ้านให้กดกลับได้ ---
+      
         private void pictureBox3_Click(object sender, EventArgs e)
         {
-            this.Close(); // ปิดหน้า QR เพื่อกลับไปหน้าหลัก
+            this.Close(); 
         }
 
         private void LoadQRCodeImage()

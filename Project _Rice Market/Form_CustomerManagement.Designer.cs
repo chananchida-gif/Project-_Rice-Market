@@ -46,6 +46,10 @@
             this.txtCustomerPhone = new Project__Rice_Market.RoundedTextBox();
             this.txtCustomerName = new Project__Rice_Market.RoundedTextBox();
             this.dgvCustomerOrders = new System.Windows.Forms.DataGridView();
+            this.ColOrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ColOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ColOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ColOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label3 = new System.Windows.Forms.Label();
             this.lblDetailAddress = new System.Windows.Forms.Label();
             this.lblDetailEmail = new System.Windows.Forms.Label();
@@ -53,10 +57,6 @@
             this.lblDetailCustomerName = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.ColOrderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColOrderDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColOrderTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColOrderStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Panelcustomer.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
@@ -257,6 +257,39 @@
             this.dgvCustomerOrders.RowTemplate.Height = 28;
             this.dgvCustomerOrders.Size = new System.Drawing.Size(757, 729);
             this.dgvCustomerOrders.TabIndex = 8;
+            this.dgvCustomerOrders.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCustomerOrders_CellContentClick);
+            // 
+            // ColOrderID
+            // 
+            this.ColOrderID.DataPropertyName = "order_id";
+            this.ColOrderID.HeaderText = "ID";
+            this.ColOrderID.MinimumWidth = 8;
+            this.ColOrderID.Name = "ColOrderID";
+            this.ColOrderID.Width = 80;
+            // 
+            // ColOrderDate
+            // 
+            this.ColOrderDate.DataPropertyName = "order_date";
+            this.ColOrderDate.HeaderText = "วันที่";
+            this.ColOrderDate.MinimumWidth = 8;
+            this.ColOrderDate.Name = "ColOrderDate";
+            this.ColOrderDate.Width = 350;
+            // 
+            // ColOrderTotal
+            // 
+            this.ColOrderTotal.DataPropertyName = "total_amount";
+            this.ColOrderTotal.HeaderText = "ยอดรวม";
+            this.ColOrderTotal.MinimumWidth = 8;
+            this.ColOrderTotal.Name = "ColOrderTotal";
+            this.ColOrderTotal.Width = 250;
+            // 
+            // ColOrderStatus
+            // 
+            this.ColOrderStatus.DataPropertyName = "status";
+            this.ColOrderStatus.HeaderText = "สถานะ";
+            this.ColOrderStatus.MinimumWidth = 8;
+            this.ColOrderStatus.Name = "ColOrderStatus";
+            this.ColOrderStatus.Width = 120;
             // 
             // label3
             // 
@@ -326,38 +359,6 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(1698, 31);
             this.panel3.TabIndex = 1;
-            // 
-            // ColOrderID
-            // 
-            this.ColOrderID.DataPropertyName = "order_id";
-            this.ColOrderID.HeaderText = "ID";
-            this.ColOrderID.MinimumWidth = 8;
-            this.ColOrderID.Name = "ColOrderID";
-            this.ColOrderID.Width = 80;
-            // 
-            // ColOrderDate
-            // 
-            this.ColOrderDate.DataPropertyName = "order_date";
-            this.ColOrderDate.HeaderText = "วันที่";
-            this.ColOrderDate.MinimumWidth = 8;
-            this.ColOrderDate.Name = "ColOrderDate";
-            this.ColOrderDate.Width = 350;
-            // 
-            // ColOrderTotal
-            // 
-            this.ColOrderTotal.DataPropertyName = "total_amount";
-            this.ColOrderTotal.HeaderText = "ยอดรวม";
-            this.ColOrderTotal.MinimumWidth = 8;
-            this.ColOrderTotal.Name = "ColOrderTotal";
-            this.ColOrderTotal.Width = 250;
-            // 
-            // ColOrderStatus
-            // 
-            this.ColOrderStatus.DataPropertyName = "status";
-            this.ColOrderStatus.HeaderText = "สถานะ";
-            this.ColOrderStatus.MinimumWidth = 8;
-            this.ColOrderStatus.Name = "ColOrderStatus";
-            this.ColOrderStatus.Width = 120;
             // 
             // Form_CustomerManagement
             // 

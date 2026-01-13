@@ -67,6 +67,7 @@
             this.lblOrderInfo.Size = new System.Drawing.Size(51, 20);
             this.lblOrderInfo.TabIndex = 2;
             this.lblOrderInfo.Text = "label1";
+            this.lblOrderInfo.Click += new System.EventHandler(this.lblOrderInfo_Click);
             // 
             // Page_OrderDetail
             // 

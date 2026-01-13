@@ -32,7 +32,7 @@ namespace Project__Rice_Market
 
         private void Page_ProductDetail_Load(object sender, EventArgs e)
         {
-            // ผูก Event ปุ่มกด
+           
             btnAddToCart.Click -= btnAddToCart_Click;
             btnAddToCart.Click += btnAddToCart_Click;
             btnBuyNow.Click -= btnBuyNow_Click;
@@ -41,13 +41,11 @@ namespace Project__Rice_Market
             LoadProductDetails(_productId);
             LoadRelatedProducts(_productId);
 
-            // ⭐️ เรียกใช้ฟังก์ชันโหลดรีวิวสินค้า ⭐️
+            
             LoadProductReviews(_productId);
         }
 
-        // ====================================================================
-        // 1. โหลดรายละเอียดสินค้าหลัก
-        // ====================================================================
+        
         private void LoadProductDetails(int id)
         {
             string query = "SELECT product_name, description, price, stock_quantity, image_path FROM products WHERE product_id = @id";
@@ -97,9 +95,7 @@ namespace Project__Rice_Market
             finally { db.CloseConnection(); }
         }
 
-        // ====================================================================
-        // 2. โหลดสินค้าทั้งหมดในหมวด "ข้าวบรรจุภัณฑ์" มาแสดงด้านล่าง
-        // ====================================================================
+        
         private void LoadRelatedProducts(int currentProductId)
         {
             if (flowLayoutPanelRelated == null) return;
@@ -154,9 +150,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ====================================================================
-        // ⭐️ 3. ฟังก์ชันโหลดการรีวิวสินค้าลงใน flowLayoutPanel1 ⭐️
-        // ====================================================================
+        
         private void LoadProductReviews(int productId)
         {
             flowLayoutPanel1.Controls.Clear();
@@ -165,7 +159,7 @@ namespace Project__Rice_Market
             {
                 try
                 {
-                    // ดึงข้อมูลรีวิว JOIN กับตาราง users เพื่อเอาชื่อคนรีวิวมาด้วย
+                    
                     string sql = @"SELECT r.rating, r.comment, r.review_date, u.username 
                                    FROM reviews r 
                                    JOIN users u ON r.user_id = u.user_id 
@@ -215,9 +209,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ====================================================================
-        // 4. ปุ่มการกระทำ (ซื้อ/ตะกร้า)
-        // ====================================================================
+        
         private void btnAddToCart_Click(object sender, EventArgs e)
         {
             if (GlobalVariables.CurrentUserID == 0) { MessageBox.Show("กรุณาเข้าสู่ระบบก่อน"); return; }

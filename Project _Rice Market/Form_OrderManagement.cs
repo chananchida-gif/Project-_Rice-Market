@@ -11,7 +11,7 @@ namespace Project__Rice_Market
     public partial class Form_OrderManagement : Form
     {
         private ricedatabase db = new ricedatabase();
-        private bool isEditing = false; // สำหรับตรวจสอบโหมดแก้ไข
+        private bool isEditing = false; 
 
         public Form_OrderManagement()
         {
@@ -22,7 +22,7 @@ namespace Project__Rice_Market
 
         private void SetupDataGridViewMapping()
         {
-            // ตั้งค่าการผูกข้อมูลตารางซ้าย
+            
             dgvOrderList.AutoGenerateColumns = false;
             try
             {
@@ -35,7 +35,7 @@ namespace Project__Rice_Market
             }
             catch { }
 
-            // ตั้งค่าการผูกข้อมูลตารางขวา
+           
             dgvOrderDetails.AutoGenerateColumns = false;
             try
             {
@@ -49,7 +49,7 @@ namespace Project__Rice_Market
 
         private void InitializeOrderForm()
         {
-            // ตั้งค่าตัวเลือกสถานะ
+            
             string[] statuses = { "ทั้งหมด", "รอชำระเงิน", "รอตรวจสอบ", "กำลังจัดส่ง", "จัดส่งแล้ว", "ยกเลิก" };
             cmbStatusFilter.Items.Clear();
             cmbStatusFilter.Items.AddRange(statuses);
@@ -59,18 +59,18 @@ namespace Project__Rice_Market
             comboBox1.Items.AddRange(statuses.Skip(1).ToArray());
             comboBox1.Enabled = false;
 
-            // ผูก Event
+            
             cmbStatusFilter.SelectedIndexChanged += (s, e) => LoadOrderList(txtSearchOrder.Text, cmbStatusFilter.Text);
             txtSearchOrder.TextChanged += (s, e) => LoadOrderList(txtSearchOrder.Text, cmbStatusFilter.Text);
 
-            // เชื่อม Event ตาราง
+            
             dgvOrderList.CellClick += dgvOrderList_CellClick;
             dgvOrderList.CellFormatting += dgvOrderList_CellFormatting;
 
             LoadOrderList();
         }
 
-        // 1. โหลดรายการออเดอร์ (แก้ไขให้ Refresh หน้าจอ 100%)
+        
         private void LoadOrderList(string searchKeyword = "", string statusFilter = "")
         {
             string sql = @"
@@ -100,10 +100,10 @@ namespace Project__Rice_Market
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
-                    // ⭐️ ล้าง DataSource เก่าก่อน เพื่อให้ตารางอัปเดตรายการที่ถูกลบทันที ⭐️
+                    
                     dgvOrderList.DataSource = null;
                     dgvOrderList.DataSource = dt;
-                    SetupDataGridViewMapping(); // ผูกชื่อคอลัมน์กลับเข้าไปใหม่
+                    SetupDataGridViewMapping(); 
                     dgvOrderList.ClearSelection();
                 }
                 finally { db.CloseConnection(); }
@@ -114,7 +114,7 @@ namespace Project__Rice_Market
         {
             if (e.RowIndex >= 0 && !isEditing)
             {
-                // ดึง ID ผ่านชื่อคอลัมน์เพื่อความแม่นยำ
+                
                 int id = Convert.ToInt32(dgvOrderList.Rows[e.RowIndex].Cells["ColOrderID"].Value);
                 LoadOrderDetails(id);
             }
@@ -156,7 +156,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // 2. ปุ่มยกเลิก (ลบ) ออเดอร์ (แก้ไขให้ล้างหน้าจอครบถ้วน)
+       
         private void btnCancelOrder_Click(object sender, EventArgs e)
         {
             if (dgvOrderList.CurrentRow == null) return;
@@ -168,15 +168,15 @@ namespace Project__Rice_Market
                 {
                     try
                     {
-                        // ลบจาก DB
+                        
                         new MySqlCommand("DELETE FROM order_details WHERE order_id=" + id, db.GetConnection()).ExecuteNonQuery();
                         new MySqlCommand("DELETE FROM orders WHERE order_id=" + id, db.GetConnection()).ExecuteNonQuery();
 
                         MessageBox.Show("ลบออเดอร์เรียบร้อยแล้ว");
 
-                        // ⭐️ ขั้นตอนรีเฟรชหน้าจอทั้งหมด ⭐️
-                        LoadOrderList(txtSearchOrder.Text, cmbStatusFilter.Text); // โหลดรายการซ้ายใหม่
-                        ClearRightPanel(); // ล้างข้อมูลขวา
+                        
+                        LoadOrderList(txtSearchOrder.Text, cmbStatusFilter.Text); 
+                        ClearRightPanel(); 
                     }
                     catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
                     finally { db.CloseConnection(); }
@@ -194,7 +194,7 @@ namespace Project__Rice_Market
             comboBox1.SelectedIndex = -1;
         }
 
-        // 3. ปุ่มแก้ไขออเดอร์
+        
         private void btnEditOrder_Click(object sender, EventArgs e)
         {
             if (dgvOrderList.CurrentRow == null) return;
@@ -249,30 +249,40 @@ namespace Project__Rice_Market
 
             try
             {
-                // 1. ดึงข้อมูลพื้นฐาน
+                
                 string id = dgvOrderList.CurrentRow.Cells["ColOrderID"].Value.ToString();
                 string cust = lblCustomerNameDetail.Text.Replace("ชื่อลูกค้า : ", "").Trim();
                 string date = lblOrderDateDetail.Text.Replace("วันที่สั่ง : ", "").Trim();
                 string total = lblTotalAmountDetail.Text.Replace("ยอดรวม : ", "").Replace(" บ.", "").Trim();
 
-                // 2. เตรียมสินค้าใส่ DataTable
+                
                 DataTable dtItems = new DataTable();
                 dtItems.Columns.Add("name"); dtItems.Columns.Add("price"); dtItems.Columns.Add("qty");
                 foreach (DataGridViewRow r in dgvOrderDetails.Rows)
                     if (r.Cells[0].Value != null) dtItems.Rows.Add(r.Cells[0].Value, r.Cells[1].Value, r.Cells[2].Value);
 
-                // 3. เปิดหน้าใบเสร็จ (ซ่อนไว้) และสั่งเซฟเป็น PDF
+                
                 Form_Receipt receipt = new Form_Receipt(id, cust, date, dtItems, total);
                 receipt.StartPosition = FormStartPosition.Manual;
-                receipt.Location = new Point(-2000, -2000); // ย้ายออกนอกจอ
+                receipt.Location = new Point(-2000, -2000); 
                 receipt.Show();
 
-                receipt.ExportToPDF(); // จะเด้งหน้าต่างให้บันทึกไฟล์
+                receipt.ExportToPDF(); 
             }
             catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvOrderDetails_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvOrderList_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

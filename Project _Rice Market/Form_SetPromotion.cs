@@ -14,8 +14,8 @@ namespace Project__Rice_Market
     {
         private ricedatabase db = new ricedatabase();
         private Admin_Dashboard mainDashboard;
-        private int selectedPromotionId = 0; // 0 = สร้างใหม่, > 0 = แก้ไข
-        private string imagePathToSave = ""; // เก็บชื่อไฟล์รูป
+        private int selectedPromotionId = 0; 
+        private string imagePathToSave = ""; 
 
         public Form_SetPromotion(Admin_Dashboard dashboard)
         {
@@ -26,18 +26,18 @@ namespace Project__Rice_Market
 
         private void InitializeFormSetup()
         {
-            // ตั้งค่าพื้นฐาน
+            
             comboBox3.SelectedIndex = 0;
             cmbCurrency.SelectedIndex = 0;
             dgvPromotionList.AutoGenerateColumns = true;
             dgvPromotionList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            SetupParticipatingProductsTable(); // ⭐️ ตั้งค่าหัวตารางสินค้าก่อน
+            SetupParticipatingProductsTable(); 
             LoadPromotionData();
             ResetForm();
         }
 
-        // ⭐️ สร้างฟังก์ชันตั้งค่าหัวตารางให้ dgvParticipatingProducts
+        
         private void SetupParticipatingProductsTable()
         {
             dgvParticipatingProducts.Columns.Clear();
@@ -45,12 +45,12 @@ namespace Project__Rice_Market
             dgvParticipatingProducts.Columns.Add("col_pname", "ชื่อสินค้า");
             dgvParticipatingProducts.Columns.Add("col_price", "ราคา");
 
-            dgvParticipatingProducts.Columns["col_pid"].Visible = false; // ซ่อน ID
+            dgvParticipatingProducts.Columns["col_pid"].Visible = false; 
             dgvParticipatingProducts.Columns["col_pname"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             dgvParticipatingProducts.AllowUserToAddRows = false;
         }
 
-        // ================== [1. ปุ่มเลือกรูปภาพโปรไฟล์] ==================
+        
         private void btnBrowseImage_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog op = new OpenFileDialog())
@@ -75,7 +75,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ================== [2. ปุ่มสร้างโปรโมชั่น (บันทึก)] ==================
+        
         private void btnSavePromotion_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtPromotionID.Text)) { MessageBox.Show("กรุณาระบุรหัสโปรโมชั่น"); return; }
@@ -85,7 +85,7 @@ namespace Project__Rice_Market
                 MySqlTransaction tr = db.GetConnection().BeginTransaction();
                 try
                 {
-                    // --- แก้ไข SQL ตรงนี้ (เพิ่ม image_ad_path) ---
+                    
                     string sql = selectedPromotionId == 0 ?
                         @"INSERT INTO promotions (promo_code, description, discount_type, discount_value, min_order_amount, qty_limit, start_date, end_date, is_active, image_ad_path) 
                   VALUES (@code, @desc, @type, @val, @min, @limit, @start, @end, 1, @img); SELECT LAST_INSERT_ID();" :
@@ -122,7 +122,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ================== [3. ฟังก์ชันรับข้อมูลกลับจากหน้าเลือกสินค้า] ==================
+        
         public void RestoreDraftData(PromotionDraftData draft, List<int> productIds)
         {
             if (draft != null)
@@ -137,11 +137,11 @@ namespace Project__Rice_Market
                 imagePathToSave = draft.ImagePath;
                 LoadImageToPictureBox(imagePathToSave);
             }
-            // ⭐️ เรียกฟังก์ชันโหลดสินค้าลงตาราง (เปลี่ยนชื่อให้ตรงกับที่คุณใช้)
+            
             if (productIds != null) LoadParticipatingProductsByList(productIds);
         }
 
-        // ================== [4. ฟังก์ชันเสริมอื่นๆ] ==================
+        //
 
         private void LoadPromotionData()
         {
@@ -161,7 +161,7 @@ namespace Project__Rice_Market
             if (e.RowIndex >= 0)
             {
                 selectedPromotionId = Convert.ToInt32(dgvPromotionList.Rows[e.RowIndex].Cells["promo_id"].Value);
-                DisplayPromotionDetails(selectedPromotionId); // โชว์ข้อมูลในช่องกรอก
+                DisplayPromotionDetails(selectedPromotionId); 
             }
         }
 
@@ -186,7 +186,7 @@ namespace Project__Rice_Market
                             dtpStartDate.Value = Convert.ToDateTime(r["start_date"]);
                             dtpEndDate.Value = Convert.ToDateTime(r["end_date"]);
 
-                            // --- เพิ่มส่วนนี้: ดึงชื่อไฟล์รูปและแสดงรูป ---
+                            
                             imagePathToSave = r["image_ad_path"].ToString();
                             LoadImageToPictureBox(imagePathToSave);
                         }
@@ -194,12 +194,12 @@ namespace Project__Rice_Market
                 }
                 finally { db.CloseConnection(); }
 
-                LoadAssociatedProducts(id); // เรียกให้โหลดสินค้ามาแสดงต่อ
+                LoadAssociatedProducts(id); 
             }
         }
         private void LoadAssociatedProducts(int promoId)
         {
-            // เพิ่มการเช็คและเปิด Connection ตรงนี้
+            
             if (db.OpenConnection())
             {
                 try
@@ -224,7 +224,7 @@ namespace Project__Rice_Market
                 }
                 finally
                 {
-                    db.CloseConnection(); // ปิด Connection เมื่อเสร็จสิ้น
+                    db.CloseConnection(); 
                 }
             }
         }
@@ -264,7 +264,7 @@ namespace Project__Rice_Market
             }
             else
             {
-                ResetForm(); // ถ้าไม่ได้เลือกอะไร แค่ล้างหน้าจอ
+                ResetForm(); 
             }
         }
 
@@ -275,13 +275,13 @@ namespace Project__Rice_Market
                 MySqlTransaction tr = db.GetConnection().BeginTransaction();
                 try
                 {
-                    // 1. ลบความสัมพันธ์สินค้าก่อน
+                    
                     string sqlDelProducts = "DELETE FROM promotion_products WHERE promo_id = @pid";
                     MySqlCommand cmd1 = new MySqlCommand(sqlDelProducts, db.GetConnection(), tr);
                     cmd1.Parameters.AddWithValue("@pid", promoId);
                     cmd1.ExecuteNonQuery();
 
-                    // 2. ลบตัวโปรโมชั่น
+                    
                     string sqlDelPromo = "DELETE FROM promotions WHERE promo_id = @pid";
                     MySqlCommand cmd2 = new MySqlCommand(sqlDelPromo, db.GetConnection(), tr);
                     cmd2.Parameters.AddWithValue("@pid", promoId);
@@ -290,9 +290,9 @@ namespace Project__Rice_Market
                     tr.Commit();
                     MessageBox.Show("ลบโปรโมชั่นเรียบร้อยแล้ว");
 
-                    db.CloseConnection(); // ปิดก่อนเรียกโหลดใหม่
-                    LoadPromotionData();  // อัปเดตตารางด้านบนให้หายไป
-                    ResetForm();         // ล้างช่องกรอกด้านซ้าย
+                    db.CloseConnection(); 
+                    LoadPromotionData();  
+                    ResetForm();         
                 }
                 catch (Exception ex)
                 {
@@ -355,6 +355,11 @@ namespace Project__Rice_Market
                 }
                 finally { db.CloseConnection(); }
             }
+        }
+
+        private void dgvParticipatingProducts_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Windows.Forms;
-using iTextSharp.text; // ต้องมี iTextSharp
+using iTextSharp.text; 
 using iTextSharp.text.pdf;
 
 namespace Project__Rice_Market
@@ -17,12 +17,12 @@ namespace Project__Rice_Market
         {
             InitializeComponent();
 
-            // --- ตั้งค่าหน้าตาฟอร์ม ---
+            
             this.FormBorderStyle = FormBorderStyle.None;
             this.BackColor = myCreamColor;
             this.StartPosition = FormStartPosition.CenterParent;
 
-            // --- ใส่ข้อมูลหัวกระดาษ ---
+            
             lblOrderId.Text = "เลขที่ออเดอร์ : " + orderId;
             lblCustomer.Text = "ลูกค้า : " + customer;
 
@@ -30,7 +30,7 @@ namespace Project__Rice_Market
             lblDate.Text = "วันที่ : " + cleanDate;
 
 
-            // --- คำนวณเงินถอย VAT 7% ---
+            
             decimal gTotal = 0;
             if (decimal.TryParse(total.Replace(",", ""), out gTotal))
             {
@@ -59,7 +59,7 @@ namespace Project__Rice_Market
             dgvReceiptItems.RowHeadersVisible = false;
             dgvReceiptItems.EnableHeadersVisualStyles = false;
 
-            // ล้างสีน้ำเงินตอนเลือก
+            
             dgvReceiptItems.DefaultCellStyle.BackColor = myCreamColor;
             dgvReceiptItems.DefaultCellStyle.SelectionBackColor = myCreamColor;
             dgvReceiptItems.DefaultCellStyle.SelectionForeColor = Color.Black;
@@ -74,7 +74,7 @@ namespace Project__Rice_Market
                 dgvReceiptItems.Rows.Add(no++, row[0], Convert.ToDecimal(row[1]).ToString("N2"), row[2]);
         }
 
-        // ⭐️ ฟังก์ชันสำหรับสร้างไฟล์ PDF ⭐️
+       
         public void ExportToPDF()
         {
             SaveFileDialog sfd = new SaveFileDialog { Filter = "PDF File|*.pdf", FileName = "Receipt_" + DateTime.Now.ToString("yyyyMMdd_HHmm") };
@@ -82,11 +82,11 @@ namespace Project__Rice_Market
             {
                 try
                 {
-                    // 1. ถ่ายภาพหน้าฟอร์ม
+                    
                     Bitmap bmp = new Bitmap(this.Width, this.Height);
                     this.DrawToBitmap(bmp, new System.Drawing.Rectangle(0, 0, this.Width, this.Height));
 
-                    // 2. สร้าง PDF ด้วย iTextSharp
+                   
                     iTextSharp.text.Rectangle pageSize = new iTextSharp.text.Rectangle(this.Width, this.Height);
                     Document doc = new Document(pageSize, 0, 0, 0, 0);
                     PdfWriter.GetInstance(doc, new FileStream(sfd.FileName, FileMode.Create));
@@ -97,7 +97,7 @@ namespace Project__Rice_Market
                     doc.Close();
 
                     MessageBox.Show("พิมพ์ใบเสร็จเป็น PDF สำเร็จ!", "สำเร็จ");
-                    System.Diagnostics.Process.Start(sfd.FileName); // เปิดไฟล์ดูทันที
+                    System.Diagnostics.Process.Start(sfd.FileName); 
                     this.Close();
                 }
                 catch (Exception ex) { MessageBox.Show("Error PDF: " + ex.Message); }
@@ -115,6 +115,11 @@ namespace Project__Rice_Market
                 g.DrawImage(image, new System.Drawing.Rectangle(0, 0, bmp.Width, bmp.Height), 0, 0, image.Width, image.Height, GraphicsUnit.Pixel, attr);
             }
             return bmp;
+        }
+
+        private void dgvReceiptItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

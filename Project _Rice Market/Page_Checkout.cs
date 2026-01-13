@@ -13,31 +13,31 @@ namespace Project__Rice_Market
     public partial class Page_Checkout : Form
     {
         private readonly ricedatabase db = new ricedatabase();
-        // เอา readonly ออกจาก _totalPrice เพื่อให้กำหนดค่าภายหลังได้
+        
         private decimal _totalPrice;
         private readonly List<int> _selectedCartItemIds;
         private decimal _discountValue = 0;
         private int CurrentUserID => GlobalVariables.CurrentUserID;
-        private int _singleProductId = 0; // 0 = ตะกร้า, > 0 = ซื้อชิ้นนี้ชิ้นเดียว
+        private int _singleProductId = 0;
 
-        // --- Constructor 1: สำหรับกด "ซื้อสินค้า" (ซื้อชิ้นเดียว) ---
+     
         public Page_Checkout(int productId)
         {
             InitializeComponent();
             this._singleProductId = productId;
             this.FormBorderStyle = FormBorderStyle.None;
 
-            // ดึงราคาและข้อมูลสินค้าเบื้องต้นทันทีเพื่อตั้งค่า _totalPrice
+            
             LoadSingleProductPrice();
         }
 
-        // --- Constructor 2: สำหรับกดจาก "ตะกร้า" (ซื้อหลายชิ้น) ---
+      
         public Page_Checkout(decimal totalPrice, List<int> selectedIds = null)
         {
             InitializeComponent();
             this._totalPrice = totalPrice;
             this._selectedCartItemIds = selectedIds;
-            this._singleProductId = 0; // มั่นใจว่าเป็นระบบตะกร้า
+            this._singleProductId = 0; 
             this.FormBorderStyle = FormBorderStyle.None;
         }
 
@@ -64,7 +64,7 @@ namespace Project__Rice_Market
             label2.Text = "รูปการจ่ายเงิน : สแกนคิวอาร์โค้ดเท่านั้น";
 
             LoadUserAddress();
-            LoadCheckoutItems(); // ฟังก์ชันโหลดรายการสินค้า (แก้แล้วด้านล่าง)
+            LoadCheckoutItems(); 
             LoadAvailablePromotions();
             CalculateOrderSummary();
         }
@@ -88,7 +88,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ⭐️ แก้ไขฟังก์ชันโหลดสินค้าให้รองรับการซื้อชิ้นเดียว ⭐️
+     
         private void LoadCheckoutItems()
         {
             flowLayoutPanel1.Controls.Clear();
@@ -100,7 +100,7 @@ namespace Project__Rice_Market
                 {
                     if (_singleProductId > 0)
                     {
-                        // --- กรณีซื้อทันที: ดึงข้อมูลจากตาราง products โดยตรง ---
+                      
                         string sql = "SELECT product_name, price, 1 as quantity, image_path FROM products WHERE product_id = @pid";
                         MySqlCommand cmd = new MySqlCommand(sql, db.GetConnection());
                         cmd.Parameters.AddWithValue("@pid", _singleProductId);
@@ -108,7 +108,7 @@ namespace Project__Rice_Market
                     }
                     else
                     {
-                        // --- กรณีซื้อจากตะกร้า: โค้ดเดิม ---
+                        
                         string whereClause = (_selectedCartItemIds != null && _selectedCartItemIds.Count > 0)
                             ? $"WHERE ci.cart_item_id IN ({string.Join(",", _selectedCartItemIds)})"
                             : $"WHERE ci.user_id = {CurrentUserID}";
@@ -118,7 +118,7 @@ namespace Project__Rice_Market
                         new MySqlDataAdapter(sql, db.GetConnection()).Fill(dt);
                     }
 
-                    // วาดรายการสินค้าลง UI
+                 
                     foreach (DataRow row in dt.Rows)
                     {
                         Panel pnl = new Panel { Size = new Size(flowLayoutPanel1.Width - 25, 80), BackColor = Color.White, Margin = new Padding(0, 0, 0, 5) };
@@ -153,7 +153,7 @@ namespace Project__Rice_Market
 
                     if (_singleProductId > 0)
                     {
-                        // ⭐️ กรณีซื้อชิ้นเดียว: ดึงเฉพาะโปรโมชั่นที่สินค้าชิ้นนี้เข้าร่วมรายการ ⭐️
+                        
                         sql = @"SELECT DISTINCT p.* FROM promotions p
                         JOIN promotion_products pp ON p.promo_id = pp.promo_id
                         WHERE p.is_active = 1 
@@ -164,8 +164,7 @@ namespace Project__Rice_Market
                     }
                     else
                     {
-                        // กรณีซื้อจากตะกร้า: ดึงโปรโมชั่นที่สินค้าตัวใดตัวหนึ่งในตะกร้าเข้าร่วม
-                        // (ถ้าคุณมี List _selectedCartItemIds ให้ Join กับ cart_items ด้วย)
+                        
                         sql = @"SELECT DISTINCT p.* FROM promotions p
                         JOIN promotion_products pp ON p.promo_id = pp.promo_id
                         JOIN cart_items ci ON pp.product_id = ci.product_id
@@ -183,7 +182,7 @@ namespace Project__Rice_Market
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
-                    // --- ส่วนการแสดงผลใน ComboBox (เหมือนเดิมของคุณ) ---
+                    
                     DataTable dDt = dt.Clone();
                     dDt.Columns.Add("DisplayText");
                     DataRow rowHeader = dDt.NewRow();
@@ -222,7 +221,7 @@ namespace Project__Rice_Market
             lblFinalPrice.Text = finalNet.ToString("N2");
         }
 
-        // ⭐️ แก้ไขฟังก์ชันชำระเงินให้รองรับการซื้อชิ้นเดียว ⭐️
+    
         private void btnConfirmOrder_Click(object sender, EventArgs e)
         {
             if (txtShippingAddress.Text.Length < 10 || txtShippingAddress.Text.Contains("กรุณาเพิ่ม"))
@@ -246,10 +245,10 @@ namespace Project__Rice_Market
                     cmd1.Parameters.AddWithValue("@addr", txtShippingAddress.Text);
                     int orderId = Convert.ToInt32(cmd1.ExecuteScalar());
 
-                    // 2. บันทึกรายการสินค้า (แยกเงื่อนไขซื้อชิ้นเดียว/ตะกร้า)
+                    
                     if (_singleProductId > 0)
                     {
-                        // กรณีซื้อชิ้นเดียว: INSERT ตรงๆ จากตาราง products
+                        
                         string sqlI = @"INSERT INTO order_details (order_id, product_id, quantity, price_at_order, cost_at_order) 
                                         SELECT @oid, product_id, 1, price, total_cost FROM products WHERE product_id = @pid";
                         MySqlCommand cmd2 = new MySqlCommand(sqlI, db.GetConnection(), tr);
@@ -257,12 +256,12 @@ namespace Project__Rice_Market
                         cmd2.Parameters.AddWithValue("@pid", _singleProductId);
                         cmd2.ExecuteNonQuery();
 
-                        // ลดสต็อกสินค้าตัวนั้น
+                       
                         new MySqlCommand($"UPDATE products SET stock_quantity = stock_quantity - 1 WHERE product_id = {_singleProductId}", db.GetConnection(), tr).ExecuteNonQuery();
                     }
                     else
                     {
-                        // กรณีซื้อจากตะกร้า: โค้ดเดิม
+                        
                         string where = (_selectedCartItemIds != null) ? $"WHERE ci.cart_item_id IN ({string.Join(",", _selectedCartItemIds)})" : $"WHERE ci.user_id = {CurrentUserID}";
                         string sqlI = $@"INSERT INTO order_details (order_id, product_id, quantity, price_at_order, cost_at_order) 
                                         SELECT @oid, ci.product_id, ci.quantity, p.price, p.total_cost 

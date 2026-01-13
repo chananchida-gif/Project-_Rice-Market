@@ -13,15 +13,15 @@ namespace Project__Rice_Market
     {
         private ricedatabase db = new ricedatabase();
         private int CurrentUserID => GlobalVariables.CurrentUserID;
-        private string tempNewImagePath = ""; // สำหรับเก็บพาธรูปใหม่ที่เลือก
-        private string currentImageInDb = ""; // สำหรับเก็บชื่อรูปเดิมจาก DB
+        private string tempNewImagePath = ""; 
+        private string currentImageInDb = ""; 
 
         public Page_Profile()
         {
             InitializeComponent();
             this.Load += Page_Profile_Load;
 
-            // ⭐️ ป้องกันปุ่มกดไม่ได้: ผูก Event ตรงนี้เลยถ้าในหน้า Design ลืมผูก
+            
             btnUsePoints.Click += (s, e) => LoadOrdersByCondition("PAYMENT");
             btnShipping.Click += (s, e) => LoadOrdersByCondition("SHIPPED");
             btnPending.Click += (s, e) => LoadOrdersByCondition("REVIEW");
@@ -31,24 +31,22 @@ namespace Project__Rice_Market
         {
             if (CurrentUserID == 0) { MessageBox.Show("กรุณาเข้าสู่ระบบ"); this.Close(); return; }
 
-            SetEditingMode(false); // เริ่มต้นโหมด "อ่านอย่างเดียว"
+            SetEditingMode(false); 
             LoadUserProfile();
             LoadOrdersByCondition("PAYMENT");
         }
 
-        // =========================================================
-        // 1. ฟังก์ชันเปิด/ปิด โหมดการแก้ไข (เปลี่ยนสีและสถานะช่องกรอก)
-        // =========================================================
+        
         private void SetEditingMode(bool canEdit)
         {
-            // ปรับสถานะการพิมพ์
+          
             txtFirstName.ReadOnly = !canEdit;
             txtLastName.ReadOnly = !canEdit;
             txtEmail.ReadOnly = !canEdit;
             txtPhoneNumber.ReadOnly = !canEdit;
             txtAddress.ReadOnly = !canEdit;
 
-            // ปรับสีพื้นหลัง (canEdit=ขาว, !canEdit=เทา)
+            
             Color bgColor = canEdit ? Color.White : SystemColors.Control;
             txtFirstName.BackColor = bgColor;
             txtLastName.BackColor = bgColor;
@@ -56,13 +54,11 @@ namespace Project__Rice_Market
             txtPhoneNumber.BackColor = bgColor;
             txtAddress.BackColor = bgColor;
 
-            // ปุ่มบันทึกจะกดได้เฉพาะตอนอยู่ในโหมดแก้ไขเท่านั้น
+            
             btnSaveProfile.Enabled = canEdit;
         }
 
-        // =========================================================
-        // 2. ดึงข้อมูลมาโชว์
-        // =========================================================
+        
         private void LoadUserProfile()
         {
             string sql = @"SELECT u.username, u.password, c.first_name, c.last_name, c.email, c.phone_number, c.profile_image,
@@ -96,9 +92,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // =========================================================
-        // ⭐️ ปุ่ม "เปลี่ยนข้อมูล" (เปิดให้แก้ไขได้)
-        // =========================================================
+        
         private void btnChangePassword_Click(object sender, EventArgs e) // คุณใช้ปุ่มเดิมที่ชื่อ btnChangePassword
         {
             SetEditingMode(true);
@@ -106,9 +100,7 @@ namespace Project__Rice_Market
             MessageBox.Show("คุณสามารถแก้ไขข้อมูลได้แล้วตอนนี้ เมื่อแก้ไขเสร็จแล้วกรุณากดปุ่ม 'บันทึก'", "โหมดแก้ไข");
         }
 
-        // =========================================================
-        // ⭐️ ปุ่ม "บันทึก" (บันทึกลงฐานข้อมูล)
-        // =========================================================
+        
         private void btnSaveProfile_Click(object sender, EventArgs e)
         {
             if (db.OpenConnection())
@@ -116,7 +108,7 @@ namespace Project__Rice_Market
                 MySqlTransaction tr = db.GetConnection().BeginTransaction();
                 try
                 {
-                    // ก. จัดการรูปภาพใหม่ (ถ้ามี)
+                    
                     string fileNameForDb = currentImageInDb;
                     if (!string.IsNullOrEmpty(tempNewImagePath))
                     {
@@ -126,7 +118,7 @@ namespace Project__Rice_Market
                         File.Copy(tempNewImagePath, Path.Combine(folder, fileNameForDb), true);
                     }
 
-                    // ข. อัปเดตตาราง customers
+                    
                     string sqlCust = @"UPDATE customers SET first_name=@fn, last_name=@ln, email=@em, phone_number=@ph, profile_image=@img 
                                        WHERE user_id=@uid";
                     MySqlCommand cmd1 = new MySqlCommand(sqlCust, db.GetConnection(), tr);
@@ -138,7 +130,7 @@ namespace Project__Rice_Market
                     cmd1.Parameters.AddWithValue("@uid", CurrentUserID);
                     cmd1.ExecuteNonQuery();
 
-                    // ค. จัดการที่อยู่ (ตรวจสอบก่อนว่ามีข้อมูลเดิมใน DB ไหม)
+                  
                     string checkAddr = "SELECT COUNT(*) FROM shipping_addresses WHERE customer_id = (SELECT customer_id FROM customers WHERE user_id=@uid)";
                     int addrExists = Convert.ToInt32(new MySqlCommand(checkAddr, db.GetConnection(), tr) { Parameters = { new MySqlParameter("@uid", CurrentUserID) } }.ExecuteScalar());
 
@@ -154,9 +146,9 @@ namespace Project__Rice_Market
                     tr.Commit();
                     MessageBox.Show("บันทึกการแก้ไขข้อมูลเรียบร้อยแล้ว!", "สำเร็จ");
 
-                    SetEditingMode(false); // กลับไปโหมดอ่านอย่างเดียว
+                    SetEditingMode(false); 
                     tempNewImagePath = "";
-                    LoadUserProfile(); // รีเฟรชข้อมูลใหม่
+                    LoadUserProfile(); 
                 }
                 catch (Exception ex)
                 {
@@ -167,10 +159,10 @@ namespace Project__Rice_Market
             }
         }
 
-        // คลิกที่รูปภาพเพื่อเปลี่ยนรูปใหม่
+       
         private void pbProfileImage_Click(object sender, EventArgs e)
         {
-            // แนะนำ: ให้เปลี่ยนรูปได้เฉพาะตอนที่อยู่ในโหมดแก้ไขเท่านั้น
+           
             if (txtFirstName.ReadOnly == false)
             {
                 using (OpenFileDialog op = new OpenFileDialog())
@@ -199,11 +191,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // =========================================================
-        // 3. ส่วน Order History (คงเดิม)
-        // =========================================================
-        // ค้นหาเฉพาะส่วน LoadOrdersByCondition ใน Page_Profile.cs แล้วแก้ไขตามนี้
-        // ในส่วนของฟังก์ชัน LoadOrdersByCondition
+        
         private void LoadOrdersByCondition(string mode)
         {
             flowLayoutPanel1.Controls.Clear();
@@ -214,7 +202,7 @@ namespace Project__Rice_Market
             else if (mode == "SHIPPED")
                 sql += " AND status = 'จัดส่งแล้ว'";
             else if (mode == "REVIEW")
-                // ดึงทั้งที่รอรีวิว และที่รีวิวแล้วมาโชว์ เพื่อให้กดใบเสร็จออเดอร์เดิมได้
+                
                 sql += " AND (status = 'จัดส่งแล้ว' OR status = 'รีวิวแล้ว')";
 
             sql += " ORDER BY order_date DESC";
@@ -246,10 +234,10 @@ namespace Project__Rice_Market
                             item.ShowReviewButton(true);
                             item.OnReviewClick += (s, ev) => {
                                 Form_ReviewProduct reviewForm = new Form_ReviewProduct(item.OrderId);
-                                // เปิดเป็น Pop-up (Dialog) หน้าเดิมจะยังค้างอยู่ข้างหลัง
+                              
                                 if (reviewForm.ShowDialog() == DialogResult.OK)
                                 {
-                                    // เมื่อรีวิวสำเร็จ สั่งให้รายการเดิมอัปเดตสถานะทันที ออเดอร์จะไม่หายไป
+                                    
                                     item.SetAsReviewed();
                                 }
                             };
@@ -267,11 +255,11 @@ namespace Project__Rice_Market
             LoadOrdersByCondition("REVIEW");
         }
         private void butLogout_Click(object sender, EventArgs e) { GlobalVariables.CurrentUserID = 0; this.Hide(); new login_form1().Show(); }
-        // ในหน้าของลูกค้า (เช่น Page_Profile หรือ Page1_form)
+        
         private void btnChat_Click(object sender, EventArgs e)
         {
-            string myName = UserSession.UserName; // ชื่อลูกค้า เช่น "Bai"
-            string target = "admin"; // ⭐️ ต้องระบุตรงๆ ว่าจะคุยกับแอดมิน
+            string myName = UserSession.UserName; 
+            string target = "admin"; 
 
             Form_Chat chat = new Form_Chat(myName, target);
             chat.Show();

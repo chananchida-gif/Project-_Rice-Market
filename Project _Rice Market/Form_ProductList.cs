@@ -89,7 +89,7 @@ namespace Project__Rice_Market
             };
         }
 
-        // ⭐️ แก้ไข Error: GetConnectionString
+        
         private void LoadSubCategoriesToEdit(string mainGroup)
         {
             comboBox1.Enabled = true;
@@ -126,7 +126,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ⭐️ แก้ไข Error: ExecuteScalar และการดึงข้อมูลที่หายไป
+        
         private void DisplayProductDetails(int productId)
         {
             if (db.OpenConnection())
@@ -170,7 +170,7 @@ namespace Project__Rice_Market
                         }
                     }
 
-                    // ปิดการเชื่อมต่อชั่วคราวเพื่อโหลด ComboBox ย่อย
+                   
                     db.CloseConnection();
 
                     cmbCategoryEdit.Text = mainGroup;
@@ -238,11 +238,7 @@ namespace Project__Rice_Market
                 finally { db.CloseConnection(); }
             }
         }
-
-        // =================================================================================
-        // 3. ฟังก์ชันเสริมและการล้างค่า
-        // =================================================================================
-
+        //
         private void SetupInitialUI() { ClearEditFields(); }
 
         private void ClearEditFields()
@@ -256,7 +252,7 @@ namespace Project__Rice_Market
             comboBox1.DataSource = null;
             comboBox1.Enabled = false;
 
-            // ⭐️ แก้ไข Error .Clear() ของ ComboBox
+            
             cmbUnitMeasureEdit.SelectedIndex = -1;
             cmbUnitMeasureEdit.Text = "";
 
@@ -302,14 +298,14 @@ namespace Project__Rice_Market
 
         private void btnDeleteProduct_Click(object sender, EventArgs e)
         {
-            // 1. ตรวจสอบว่ามีการเลือกสินค้าหรือยัง
+            
             if (selectedProductId <= 0)
             {
                 MessageBox.Show("กรุณาเลือกสินค้าจากตารางที่ต้องการลบก่อน", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // 2. แสดงกล่องยืนยันการลบ เพื่อป้องกันการกดพลาด
+            
             DialogResult result = MessageBox.Show($"คุณแน่ใจหรือไม่ว่าต้องการลบสินค้า [ID: {selectedProductId}] {txtNameEdit.Text} ?\nการลบนี้จะไม่สามารถกู้คืนข้อมูลได้",
                                                   "ยืนยันการลบ", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
@@ -317,38 +313,37 @@ namespace Project__Rice_Market
             {
                 if (db.OpenConnection())
                 {
-                    // ใช้ Transaction เพื่อความปลอดภัย (ลบหลายตารางต้องสำเร็จทั้งหมด)
+                    
                     MySqlTransaction tr = db.GetConnection().BeginTransaction();
                     try
                     {
-                        // ขั้นตอนที่ A: ลบความสัมพันธ์ในตารางอื่นก่อน (เช่น promotion_products) 
-                        // เพื่อป้องกัน Error: Foreign Key Constraint
+                       
                         string sqlDeletePromoProd = "DELETE FROM promotion_products WHERE product_id = @id";
                         MySqlCommand cmd1 = new MySqlCommand(sqlDeletePromoProd, db.GetConnection(), tr);
                         cmd1.Parameters.AddWithValue("@id", selectedProductId);
                         cmd1.ExecuteNonQuery();
 
-                        // ขั้นตอนที่ B: ลบตัวสินค้าออกจากตาราง products
+                        
                         string sqlDeleteProduct = "DELETE FROM products WHERE product_id = @id";
                         MySqlCommand cmd2 = new MySqlCommand(sqlDeleteProduct, db.GetConnection(), tr);
                         cmd2.Parameters.AddWithValue("@id", selectedProductId);
                         cmd2.ExecuteNonQuery();
 
-                        // บันทึกการเปลี่ยนแปลงทั้งหมด
+                        
                         tr.Commit();
 
                         MessageBox.Show("ลบสินค้าออกจากระบบเรียบร้อยแล้ว", "สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                        // 3. รีเฟรชตาราง DataGridView และ ล้างค่าในช่องกรอกข้อมูล
+                        
                         LoadAndDisplayProducts();
                         ClearEditFields();
                     }
                     catch (Exception ex)
                     {
-                        // หากเกิดข้อผิดพลาดให้ย้อนกลับทั้งหมด
+                        
                         tr.Rollback();
 
-                        // แจ้งเตือนกรณีลบไม่ได้ (ส่วนใหญ่เพราะติดประวัติการสั่งซื้อ)
+                      
                         MessageBox.Show("ไม่สามารถลบสินค้านี้ได้ เนื่องจากมีประวัติการสั่งซื้อสินค้าชิ้นนี้อยู่ในระบบ\nคำแนะนำ: ควรใช้วิธี 'ปิดการจำหน่าย' แทนการลบเด็ดขาด\nError: " + ex.Message,
                                         "ข้อผิดพลาด", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
@@ -359,5 +354,7 @@ namespace Project__Rice_Market
                 }
             }
         }
+        private void btnChangeImage_Click(object sender, EventArgs e){}
+        
     }
 }

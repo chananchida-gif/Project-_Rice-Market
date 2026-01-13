@@ -67,7 +67,7 @@ namespace Project__Rice_Market
                     if (this.TopLevelControl is Page1_form main) main.SwitchToForm(new Page_ProductDetail(pid));
                 };
 
-                // คลิกซื้อทันที (ชิ้นเดียว)
+               
                 item.BuyNowClicked += (s, pid) => {
                     if (this.TopLevelControl is Page1_form main) main.SwitchToForm(new Page_Checkout(pid));
                 };
@@ -76,7 +76,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // ⭐️ ฟังก์ชันรับคำสั่งค้นหาจากหน้าหลัก
+    
         public void SearchData(string keyword)
         {
             if (db.OpenConnection())

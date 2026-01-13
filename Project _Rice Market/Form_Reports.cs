@@ -9,7 +9,7 @@ namespace Project__Rice_Market
 {
     public partial class Form_Reports : Form
     {
-        // ใช้คลาสเชื่อมต่อฐานข้อมูลของคุณ
+        
         private ricedatabase db = new ricedatabase();
 
         public Form_Reports()
@@ -20,7 +20,7 @@ namespace Project__Rice_Market
 
         private void SetupReportUI()
         {
-            // 1. ตั้งค่ารายการช่วงเวลาแบบละเอียด
+            
             cmbReportPeriod.Items.Clear();
             cmbReportPeriod.Items.Add("กำหนดเอง");
             cmbReportPeriod.Items.Add("วันนี้");
@@ -32,9 +32,9 @@ namespace Project__Rice_Market
             cmbReportPeriod.Items.Add("ปีนี้");
             cmbReportPeriod.Items.Add("ปีที่แล้ว");
 
-            cmbReportPeriod.SelectedIndex = 0; // เริ่มที่ "กำหนดเอง"
+            cmbReportPeriod.SelectedIndex = 0; 
 
-            // 2. ตั้งค่า DataGridView และ TextBox เริ่มต้น
+           
             dataGridView1.AutoGenerateColumns = false;
             txtTotalSales.ReadOnly = true;
             txtTotalBills.ReadOnly = true;
@@ -43,14 +43,12 @@ namespace Project__Rice_Market
 
         private void Form_Reports_Load(object sender, EventArgs e)
         {
-            // โหลดรายงานเริ่มต้นทันทีที่เปิดหน้า
+            
             btnRunSalesReport.PerformClick();
             btnRunBestSeller.PerformClick();
         }
-
-        // =================================================================================
-        // ส่วนที่ 1: รายงานยอดขายรวม (Tab ยอดขายรวม)
-        // =================================================================================
+        
+        //
 
         private void btnRunSalesReport_Click(object sender, EventArgs e)
         {
@@ -67,12 +65,12 @@ namespace Project__Rice_Market
             {
                 try
                 {
-                    // 1. SQL ดึงยอดขายรวมและจำนวนบิล (ไม่นับรายการที่ยกเลิก)
+                    
                     string sqlSum = @"SELECT SUM(total_amount) as Sales, COUNT(order_id) as Bills 
                                     FROM orders 
                                     WHERE order_date BETWEEN @s AND @e AND status != 'ยกเลิก'";
 
-                    // 2. SQL ดึงกำไรสุทธิ (อ้างอิงจากต้นทุน cost_at_order ในตาราง order_details)
+                    
                     string sqlProfit = @"SELECT SUM(d.quantity * (d.price_at_order - d.cost_at_order)) as NetProfit 
                                        FROM order_details d 
                                        JOIN orders o ON d.order_id = o.order_id 
@@ -82,7 +80,7 @@ namespace Project__Rice_Market
                     int totalBills = 0;
                     decimal netProfit = 0;
 
-                    // ดึงยอดรวมและจำนวนบิล
+                    
                     MySqlCommand cmdSum = new MySqlCommand(sqlSum, db.GetConnection());
                     cmdSum.Parameters.AddWithValue("@s", start);
                     cmdSum.Parameters.AddWithValue("@e", end);
@@ -96,19 +94,19 @@ namespace Project__Rice_Market
                         }
                     }
 
-                    // ดึงกำไรสุทธิ
+                    
                     MySqlCommand cmdProfit = new MySqlCommand(sqlProfit, db.GetConnection());
                     cmdProfit.Parameters.AddWithValue("@s", start);
                     cmdProfit.Parameters.AddWithValue("@e", end);
                     object profitResult = cmdProfit.ExecuteScalar();
                     netProfit = profitResult != DBNull.Value ? Convert.ToDecimal(profitResult) : 0;
 
-                    // อัปเดต UI
+                    
                     txtTotalSales.Text = totalSales.ToString("N2") + " บาท";
                     txtTotalBills.Text = totalBills.ToString("N0");
                     txtNetProfit.Text = netProfit.ToString("N2") + " บาท";
 
-                    // ตกแต่งสีตัวเลขกำไร (เขียว=กำไร, แดง=ขาดทุน)
+                    
                     txtNetProfit.ForeColor = netProfit >= 0 ? Color.Green : Color.Red;
                 }
                 catch (Exception ex) { MessageBox.Show("Error Loading Sales Data: " + ex.Message); }
@@ -116,9 +114,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // =================================================================================
-        // ส่วนที่ 2: รายงานสินค้าขายดี (Tab สินค้าขายดี)
-        // =================================================================================
+        
 
         private void btnRunBestSeller_Click(object sender, EventArgs e)
         {
@@ -130,7 +126,7 @@ namespace Project__Rice_Market
             {
                 try
                 {
-                    // SQL ดึงสินค้าขายดี เรียงตามจำนวนชิ้นที่ขายได้มากที่สุด
+                    
                     string sql = @"SELECT p.product_id, p.product_name, 
                                    SUM(d.quantity) as total_qty, 
                                    SUM(d.quantity * d.price_at_order) as total_revenue
@@ -150,18 +146,18 @@ namespace Project__Rice_Market
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
-                    // ล้างข้อมูลตารางเก่าและเพิ่มแถวใหม่เพื่อใส่ "อันดับ"
+                    
                     dataGridView1.Rows.Clear();
                     int rank = 1;
                     foreach (DataRow row in dt.Rows)
                     {
-                        // เติมข้อมูลลงตารางตามชื่อ Name ที่ตั้งไว้ใน Designer (Rank, ID, ProductName, QuantitySold, TotalSales)
+                        
                         dataGridView1.Rows.Add(
-                            rank++,                                     // อันดับ
-                            row["product_id"].ToString(),               // รหัสสินค้า
-                            row["product_name"].ToString(),             // ชื่อสินค้า
-                            Convert.ToInt32(row["total_qty"]),          // จำนวนที่ขายได้
-                            Convert.ToDecimal(row["total_revenue"]).ToString("N2") // ยอดขายรวมสินค้าตัวนี้
+                            rank++,                                     
+                            row["product_id"].ToString(),               
+                            row["product_name"].ToString(),             
+                            Convert.ToInt32(row["total_qty"]),          
+                            Convert.ToDecimal(row["total_revenue"]).ToString("N2") 
                         );
                     }
                 }
@@ -170,9 +166,7 @@ namespace Project__Rice_Market
             }
         }
 
-        // =================================================================================
-        // ส่วนเสริม: ฟังก์ชันช่วยจัดการช่วงเวลาด่วน (ComboBox)
-        // =================================================================================
+        
 
         private void cmbReportPeriod_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -211,7 +205,7 @@ namespace Project__Rice_Market
                     dtpEndDate.Value = now;
                     break;
                 case "ปีที่แล้ว":
-                    // ⭐️ 1 มกราคม ปีก่อน ถึง 31 ธันวาคม ปีก่อน ⭐️
+                    
                     dtpStartDate.Value = new DateTime(now.Year - 1, 1, 1);
                     dtpEndDate.Value = new DateTime(now.Year - 1, 12, 31);
                     break;
@@ -219,7 +213,7 @@ namespace Project__Rice_Market
                     return;
             }
 
-            // เมื่อเปลี่ยนวันที่เสร็จ ให้สั่งดึงรายงานใหม่ทันที
+            
             btnRunSalesReport.PerformClick();
             btnRunBestSeller.PerformClick();
         }

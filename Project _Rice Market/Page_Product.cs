@@ -62,10 +62,15 @@ namespace Project__Rice_Market
 
                     DataTable dt = new DataTable();
                     new MySqlDataAdapter(cmd).Fill(dt);
-                    DisplayProducts(dt, PlantProducts); // ⭐️ เช็คชื่อ Panel ในหน้า Design (ถ้าชื่อซ้ำกับหน้าเมล็ดพันธุ์ให้แก้ให้ตรง)
+                    DisplayProducts(dt, PlantProducts); 
                 }
                 finally { db.CloseConnection(); }
             }
+        }
+
+        private void PlantFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
